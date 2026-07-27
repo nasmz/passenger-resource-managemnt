@@ -1,0 +1,62 @@
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between">
+        <h3>Resource List</h3>
+
+        <!-- <button  class="btn btn-primary">
+            Add Resource
+        </button> -->
+    </div>
+
+     <div class="card-body">
+        <!-- Table -->
+        <table class="table table-bordered table-hover">
+            <thead class="thead-dark">
+                <tr>
+                    <th>No</th>
+                    <th>Name</th>
+                    <th>Capacity</th>
+                    <th>Available Quantity</th>
+                    <!-- <th>Type</th> -->
+                    <th>Status</th>
+                    <th>
+                        Action
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let a of resources; let i=index">
+                    <td>{{i+1}}</td>
+                    <td>{{a.name}}</td>
+                    <td>{{a.capacity}}</td>
+                    <td>{{a.availableQuantity}}</td>
+                    <!-- <td>{{a.type}}</td> -->
+                    <td>
+                        <span 
+                            class="badge"
+                            [ngClass]="{
+                                'bg-success': a.availableQuantity > 0,
+                                'bg-danger': a.availableQuantity === 0
+                            }">
+
+                            {{ a.availableQuantity > 0 ? 'Available' : 'Not Available' }}
+
+                        </span>
+                    </td>
+                                        <td>
+                        <!-- <button
+                            class="btn btn-warning btn-sm me-2"
+                            [routerLink]="['/resource/edit', a.id]">
+                            Edit
+                        </button> -->
+                        <button
+                            class="btn btn-danger btn-sm"
+                            (click)="removeResource(a.id)">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

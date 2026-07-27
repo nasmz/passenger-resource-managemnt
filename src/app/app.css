@@ -1,0 +1,9 @@
+
+.main-content {
+    margin-left: 220px; /* ikut width sidebar */
+}
+
+.page-content {
+    padding: 30px;
+    margin-top: 60px; /* bagi jarak bawah navbar */
+}

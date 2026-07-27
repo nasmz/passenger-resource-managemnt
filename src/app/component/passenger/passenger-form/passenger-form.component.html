@@ -1,0 +1,46 @@
+<div class="container mt-4">
+    <h3>Add Passenger</h3>
+
+    <div class="card shadow">
+        <div class="card-body">
+            
+            <form [formGroup]="passengerForm" (ngSubmit)="savePassenger()">
+
+                <div class="mb-3">
+                    <label>Name</label>
+                    <input
+                        class="form-control"
+                        formControlName="name">
+                </div>
+
+                <div class="mb-3">
+                    <label>
+                        Membership
+                    </label>
+                    <select
+                        class="form-select"
+                        formControlName="membershipId">
+
+                        <option value="">
+                            -- Select Membership --
+                        </option>
+
+                        <option
+                            *ngFor="let item of memberships" [value]="item.id">
+
+                            {{item.name}}
+                        </option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary" type="submit">
+                    Save
+                </button>
+
+                <button type="button" (click)="backPassengerList()" class="btn btn-secondary ms-2">
+                    Cancel
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

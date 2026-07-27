@@ -1,0 +1,27 @@
+.sidebar {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 230px;
+    height: calc(100vh - 60px);
+    background: #212529;
+    overflow-y: auto;
+}
+
+.nav-link{
+    color:#fff;
+    padding:14px 20px;
+    font-size:15px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.nav-link:hover{
+    background:#0d6efd;
+    color:white;
+}
+
+.active{
+    background:#0d6efd;
+}

@@ -1,0 +1,43 @@
+<div class="card">
+    <div class="card-header d-flex justify-content-between">
+        <h3>Membership</h3>
+
+        <button class="btn btn-primary">
+            Add Membership
+        </button>
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered">
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <!-- <th>Description</th> -->
+                    <th width="180">Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr *ngFor="let item of memberships">
+                    <td>{{item.name}}</td>
+                    <!-- <td>{{item.description}}</td> -->
+
+                    <td>
+                        <button class="btn btn-warning btn-sm">
+                            Edit
+                        </button>
+
+                        <button
+                            class="btn btn-danger btn-sm ms-2"
+                            (click)="delete(item.id)">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

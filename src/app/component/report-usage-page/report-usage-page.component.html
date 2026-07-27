@@ -1,0 +1,107 @@
+<div class="container mt-4">
+
+    <h4>Resource Usage Report</h4>
+
+
+    <!-- SUMMARY CARD -->
+    <div class="row mt-3">
+
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h6>Total Usage</h6>
+                    <h3>{{totalUsage}}</h3>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h6>Total Passenger</h6>
+                    <h3>{{totalPassenger}}</h3>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h6>Most Used Resource</h6>
+                    <h5>{{mostUsedResource}}</h5>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SIMPLE GRAPH -->
+    <div class="card mt-4">
+        <div class="card-header">
+            Resource Usage Summary
+        </div>
+
+        <div class="card-body">
+            <div *ngFor="let item of resourceSummary">
+                <label>
+                    {{item.name}} ({{item.count}})
+                </label>
+                <div class="progress mb-3">
+                    <div 
+                        class="progress-bar"
+                        [style.width.%]="item.percentage">        
+                        {{item.percentage}}%
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- TABLE -->
+    <div class="card mt-4">
+
+        <div class="card-header">
+            Detail Report
+        </div>
+
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <thead>
+                    <tr>
+                        <th>Passenger</th>
+                        <th>Membership</th>
+                        <th>Resource</th>
+                        <th>Usage</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+
+                <tbody>
+
+                    <tr *ngFor="let item of reportList">
+
+                        <td>{{item.passengerName}}</td>
+                        <td>{{item.membershipName}}</td>
+                        <td>{{item.resourceName}}</td>
+                        <td>{{item.usageCount}}</td>
+                        <td>{{item.usageDate | date}}</td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

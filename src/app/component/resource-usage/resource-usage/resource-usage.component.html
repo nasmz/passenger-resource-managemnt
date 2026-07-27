@@ -1,0 +1,33 @@
+<div class="card">
+    <div class="card-header d-flex justify-content-between">
+        <h3>Usage Resource List</h3>
+
+         <button routerLink="/usage-resource/add" class="btn btn-primary">
+            Add Resource Usage
+        </button>
+    </div>
+
+    <div class="card-body">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Passenger</th>
+                    <th>Resource</th>
+                    <th>Usage Count</th>
+                    <th>Usage Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let a of usageResource; let i = index">
+                    <td>{{ i + 1 }}</td>
+                    <td>{{ a.passenger?.name }}</td>
+                    <td>{{ a.resource?.name }}</td>
+                    <td>{{ a.usageCount }}</td>
+                    <td>{{ a.usageDate | date:'dd/MM/yyyy' }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,184 @@
+<div class="container mt-4">
+
+
+<!-- PROFILE -->
+
+<div class="card">
+
+<div class="card-body">
+
+
+<h3>
+🚀 {{passenger?.name}}
+</h3>
+
+
+<h5>
+Membership:
+<span class="badge bg-primary">
+{{passenger?.membership?.name}}
+</span>
+</h5>
+
+
+</div>
+
+</div>
+
+
+
+
+<!-- RESOURCE DISCOVERY -->
+
+<h4 class="mt-4">
+Available Resources
+</h4>
+
+
+<div class="row">
+
+
+<div 
+class="col-md-4"
+*ngFor="let r of resourceList">
+
+
+<div class="card mb-3">
+
+
+<div class="card-body">
+
+
+<h5>
+{{r.name}}
+</h5>
+
+
+<p>
+Type:
+{{r.type}}
+</p>
+
+
+<p>
+Capacity:
+{{r.capacity}}
+</p>
+
+
+<span 
+class="badge"
+[class.bg-success]="r.status=='Available'"
+[class.bg-danger]="r.status!='Available'">
+
+{{r.status}}
+
+</span>
+
+
+<button
+class="btn btn-primary mt-3 w-100"
+(click)="useResource(r)">
+
+Use Resource
+
+</button>
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+<!-- USAGE MODAL -->
+
+<div class="modal fade"
+     id="usageModal"
+     tabindex="-1">
+
+
+<div class="modal-dialog">
+
+<div class="modal-content">
+
+
+<div class="modal-header">
+
+<h5 class="modal-title">
+Use {{selectedResource?.name}}
+</h5>
+
+<button 
+type="button"
+class="btn-close"
+data-bs-dismiss="modal">
+</button>
+
+</div>
+
+
+
+<div class="modal-body">
+
+
+<label>
+Usage Count
+</label>
+
+<input
+type="number"
+class="form-control"
+[(ngModel)]="usageCount">
+
+
+
+<div class="alert alert-warning mt-3"
+*ngIf="usageCount > selectedResource?.availableQuantity">
+
+Quantity exceed available resource
+
+</div>
+
+
+</div>
+
+
+
+<div class="modal-footer">
+
+
+<button
+class="btn btn-secondary"
+data-bs-dismiss="modal">
+
+Cancel
+
+</button>
+
+
+<button
+class="btn btn-primary"
+(click)="submitUsage()"
+[disabled]="usageCount <=0 || usageCount > selectedResource?.availableQuantity">
+
+Confirm Usage
+
+</button>
+
+
+</div>
+
+
+</div>
+
+</div>
+
+</div>

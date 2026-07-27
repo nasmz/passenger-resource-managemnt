@@ -1,0 +1,113 @@
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header">
+            <h4>{{isEditMode ? 'Edit Usage' : 'Add Usage'}}</h4>
+
+        </div>
+
+        <div class="card-body">
+            <form [formGroup]="usageForm">
+               <div class="row">
+                    <div class="col-md-6">
+                        <label>Passenger</label>
+                        <select #passengerSelect
+                            class="form-control"
+                            formControlName="passengerId"
+                            (change)="onPassengerChange(passengerSelect.value)">
+                         <option value="">Select Passenger</option>
+                        <option *ngFor="let p of passengerList"
+                                [value]="p.id">
+                            {{p.name}}
+                        </option>
+
+                    </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>Usage Date</label>
+                        <input
+                            type="date"
+                            class="form-control"
+                            formControlName="usageDate">
+                    </div>
+                </div>
+
+                   <!-- ITEMS Table -->
+                <div>
+                    <h5 class="mt-4">
+                        Resource Details
+                    </h5>
+
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Available Resource</th>
+                                <th>Usage Count</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+
+                        <tbody formArrayName="resourcesData">
+                            <tr *ngFor="let detail of resourcesData.controls; let i=index"
+                                [formGroupName]="i">
+                                <td>
+                                    <select
+                                        class="form-select"
+                                        formControlName="resourceId">
+                                        <option value="">
+                                            Select Resource
+                                        </option>
+                                        <option
+                                            *ngFor="let resource of resourceList"
+                                            [value]="resource.id">
+                                            {{resource.name}}
+                                        </option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <input
+                                        type="number"
+                                        class="form-control"
+                                        formControlName="usageCount">
+                                </td>
+                                <td>
+                                    <button
+                                        type="button"
+                                        class="btn btn-danger btn-sm"
+                                        (click)="removeResource(i)">
+                                        Delete
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                    <!-- BTN ADD NEW ITEM -->
+                    <button type="button" class="btn btn-success" (click)="addResource()">
+                        Add Resource
+                    </button>
+                </div>
+                <hr>
+                <!-- Button Submit -->
+                 <div class="d-flex justify-content-end gap-2 mt-3">
+                     <button type="button" class="btn btn-secondary" (click)="loadUsageList()">
+                        Cancel
+                    </button>
+                    <button type="button"class="btn btn-primary"(click)="submit()">
+                        {{isEditMode ? 'Update' : 'Save'}}
+                    </button>
+                </div>
+            </form>            
+        </div>
+    </div>
+
+    <div class="alert alert-success" *ngIf="successMessage">
+        {{ successMessage }}
+    </div>
+
+    <div class="alert alert-danger" *ngIf="errorMessage">
+        {{ errorMessage }}
+    </div>
+</div>
+
